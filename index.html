@@ -56,95 +56,96 @@ button{font:inherit;font-size:15px;border:0;border-radius:8px;padding:9px 14px;c
 .stage .note{color:var(--muted);font-size:13px}
 .preview-wrap{overflow:auto;max-width:100%}
 
-/* ---------- แผ่นงาน A4 ---------- */
-.sheet{width:210mm;height:297mm;background:var(--paper);box-shadow:0 4px 18px rgba(0,0,0,.12);padding:11mm 13mm 10mm;display:flex;flex-direction:column;gap:4.8mm;overflow:hidden;position:relative}
-.head{background:var(--green);color:#fff;border-radius:4mm;display:grid;grid-template-columns:1fr auto;overflow:hidden}
-.head-main{padding:5mm 6mm 4.5mm}
-.head-kicker{font-family:var(--f-display);font-weight:500;color:var(--gold);font-size:11pt;letter-spacing:.02em}
-.head-name{font-family:var(--f-display);font-weight:600;font-size:34pt;line-height:1.05;margin:.5mm 0 1.5mm}
-.head-tag{font-size:11pt;line-height:1.35;opacity:.95}
-.head-side{background:var(--gold);color:var(--green);padding:5mm 6mm;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right;gap:1mm;min-width:58mm}
-.head-side .lbl{font-size:10pt;font-weight:600}
-.head-side .phone{font-family:var(--f-display);font-weight:600;font-size:20pt;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.head-side .teachers{font-family:var(--f-display);font-weight:500;font-size:12.5pt}
-.banner-img{width:100%;display:block;border-radius:3mm;max-height:62mm;object-fit:contain}
+/* ---------- แผ่นงาน A4 (แบบเรียบง่าย อ่านง่ายเมื่อพิมพ์ขาวดำ) ---------- */
+.sheet{width:210mm;height:297mm;background:var(--paper);box-shadow:0 4px 18px rgba(0,0,0,.12);padding:11.6mm 12.7mm 9.5mm;display:flex;flex-direction:column;gap:4.6mm;overflow:hidden;position:relative;color:#1f2622}
+.sheet>*{flex-shrink:0}
+.sheet.rows6{gap:3.6mm}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;padding-bottom:3.6mm;border-bottom:.55mm solid var(--green)}
+.head-name{font-family:var(--f-display);font-weight:600;font-size:22.5pt;line-height:1.1;color:var(--green)}
+.head-tag{font-size:9.75pt;color:#55625b}
+.head-side{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+.head-side .phone{font-family:var(--f-display);font-weight:600;font-size:16.5pt;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.head-side .teachers{font-size:9.75pt;color:#55625b}
+.banner-img{width:100%;display:block;border-radius:3mm;max-height:55mm;object-fit:contain}
 
-.titlebar{display:flex;justify-content:space-between;align-items:flex-end;gap:8mm;border-bottom:.6mm solid var(--green);padding-bottom:2.5mm}
-.title{font-family:var(--f-display);font-weight:600;font-size:21pt;color:var(--green);line-height:1.1}
-.title small{display:block;font-family:var(--f-body);font-weight:600;font-size:11pt;color:var(--muted);letter-spacing:.02em}
-.student{display:flex;align-items:flex-end;gap:3mm;font-size:13pt;font-weight:600;flex:1;max-width:95mm}
-.student .fill{flex:1;border-bottom:.35mm dotted var(--ink);min-height:8mm;font-weight:600;font-size:14pt;padding:0 2mm;text-align:center}
+.titlebar{display:flex;justify-content:space-between;align-items:flex-end;gap:8mm}
+.title{margin:0;font-family:var(--f-display);font-weight:600;font-size:28.5pt;color:var(--green);line-height:1.1}
+.title small{display:block;font-family:var(--f-body);font-weight:600;font-size:10.5pt;color:#55625b;line-height:1.4}
+.student{display:flex;align-items:flex-end;gap:2.6mm;font-size:12pt;font-weight:600;flex:1;max-width:87mm}
+.student .fill{flex:1;border-bottom:.4mm dotted #1f2622;min-height:7mm;font-size:13pt;padding:0 2mm;text-align:center}
 
-.cal{width:100%;border-collapse:separate;border-spacing:1.4mm;margin:-1.4mm;width:calc(100% + 2.8mm);table-layout:fixed}
-.cal th{font-family:var(--f-display);font-weight:500;font-size:11.5pt;padding:1.6mm 0;border-radius:2mm;background:var(--green);color:#fff}
-.cal th.we{background:var(--red)}
-.cal td{height:var(--h,19mm);border:.35mm solid var(--line);border-radius:2.2mm;vertical-align:top;padding:1.6mm 2.2mm;position:relative;background:#fff}
+.cal{border-collapse:separate;border-spacing:1.6mm;margin:-1.6mm;width:calc(100% + 3.2mm);table-layout:fixed}
+.cal th{font-family:var(--f-display);font-weight:500;font-size:10.5pt;padding:.6mm 0 0;color:var(--green);background:none}
+.cal th.we{color:#c0392b}
+.cal td{height:var(--h,18.5mm);box-sizing:border-box;border-radius:2.1mm;vertical-align:top;padding:1.8mm 2.4mm;background:#fff;border:.53mm solid var(--green)}
 .cal tr:first-child td.empty{height:auto}
 .cal td.empty{border-color:transparent;background:transparent}
-.cal td{padding:1.4mm 2mm}
-.cal td>.in{height:100%;display:flex;flex-direction:column;justify-content:space-between;gap:.6mm}
-.cal td .d{font-family:var(--f-display);font-weight:600;font-size:15pt;line-height:1}
-.cal td .s{font-size:9.5pt;line-height:1.15;font-weight:600;display:flex;align-items:center;gap:1.2mm;white-space:nowrap}
-.cal td .s::before{content:"";width:2.3mm;height:2.3mm;border-radius:50%;flex:none}
-.cal td.study{border-color:var(--green-2);background:var(--green-soft)}
-.cal td.study .d{color:var(--green)}
-.cal td.study .s{color:var(--green)}
-.cal td.study .s::before{background:var(--green)}
-.cal td.off{border-color:#e7a9a4;background:var(--red-soft)}
-.cal td.off .d{color:var(--red)}
-.cal td.off .s{color:var(--red)}
-.cal td.off .s::before{border:.4mm solid var(--red)}
-.cal td.hol{border-color:var(--red);background:var(--red)}
+.cal td>.in{height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:.5mm}
+.cal td .d,.cal td .s{padding:.25mm .8mm;margin:-.25mm -.8mm;border-radius:.8mm;line-height:1.15}
+.cal td .d{font-family:var(--f-display);font-weight:600;font-size:16.5pt;line-height:1}
+.cal td .s{font-size:8.6pt;font-weight:600;white-space:nowrap}
+.cal td .s .t{display:block;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.cal td.study .d,.cal td.study .s{color:var(--green)}
+.cal td.off{border:.27mm solid #b5b5b5;background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M-2 2l4-4M0 8l8-8M6 10l4-4' stroke='%23d4d4d4' stroke-width='1.6'/%3E%3C/svg%3E");background-size:2.1mm 2.1mm}
+.cal td.off .d,.cal td.off .s{color:#a3281f;background:#fff}
+.cal td.hol{border-color:#8e1f17;background:#8e1f17}
 .cal td.hol .d,.cal td.hol .s{color:#fff}
-.cal td.hol .s::before{background:#fff;border-radius:.5mm;transform:rotate(45deg);width:2.2mm;height:2.2mm}
-.cal td .t{font-size:8.5pt;line-height:1.15;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.01em}
-.cal td.study.we-day .t{color:#7a5a00}
-.cal td.study.we-day{border-color:#b8860b;background:var(--gold-soft)}
 .screen .cal td:not(.empty){cursor:pointer}
 .screen .cal td:not(.empty):hover{outline:.6mm solid var(--gold);outline-offset:.2mm}
 
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
-.fact .v.two{font-size:12pt;line-height:1.35}
+.keys{display:flex;flex-wrap:wrap;gap:2mm 6mm;font-size:9.75pt;color:#3b4741}
+.keys span{display:flex;align-items:center;gap:1.8mm}
+.keys i{width:4.8mm;height:4.8mm;box-sizing:border-box;border-radius:1mm;display:inline-block}
+.keys .k1{background:#fff;border:.53mm solid var(--green)}
+.keys .k2{background-color:#fff;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M-2 2l4-4M0 8l8-8M6 10l4-4' stroke='%23b0b0b0' stroke-width='1.6'/%3E%3C/svg%3E");background-size:1.6mm 1.6mm;border:.27mm solid #a8a8a8}
+.keys .k3{background:#8e1f17}
+
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:.27mm solid #dfe5e1;border-bottom:.27mm solid #dfe5e1}
+.fact{padding:3.2mm 4.2mm;display:flex;flex-direction:column;gap:.5mm}
+.fact:first-child{padding-left:1mm}
+.fact+.fact{border-left:.27mm solid #dfe5e1}
+.fact .k{font-size:9.4pt;color:#55625b;font-weight:600}
+.fact .v{font-family:var(--f-display);font-weight:600;font-size:15pt;color:var(--green);line-height:1.25;font-variant-numeric:tabular-nums}
+.fact .v small{font-family:var(--f-body);font-size:9.5pt;color:#1f2622;font-weight:600}
+.fact .v.two{font-size:11.5pt;line-height:1.4}
 .warn{background:var(--red-soft);color:var(--red);border-radius:8px;padding:9px 11px;font-size:13px;line-height:1.5;font-weight:600}
-.fact{border-left:1.2mm solid var(--gold);background:#fafbf9;padding:2mm 3mm;border-radius:0 2mm 2mm 0}
-.fact .k{font-size:9.5pt;color:var(--muted);font-weight:600}
-.fact .v{font-family:var(--f-display);font-weight:600;font-size:15pt;color:var(--green);line-height:1.2;font-variant-numeric:tabular-nums}
-.fact .v small{font-family:var(--f-body);font-size:10pt;color:var(--ink);font-weight:600}
-.subjects{font-size:12pt;line-height:1.45}
+.subjects{font-size:10.5pt;line-height:1.5}
 .subjects b{color:var(--green)}
 
-.pay{display:grid;grid-template-columns:1fr auto;gap:5mm;border:.5mm solid var(--green);border-radius:3mm;padding:4mm 5mm;align-items:center}
-.pay h3{margin:0 0 1.5mm;font-family:var(--f-display);font-weight:600;font-size:13pt;color:var(--green)}
-.pay .line{font-size:12.5pt;line-height:1.6}
-.pay .amt{font-family:var(--f-display);font-weight:600;font-size:18pt;color:var(--ink);font-variant-numeric:tabular-nums}
-.pay .blank{display:inline-block;min-width:38mm;border-bottom:.35mm dotted var(--ink);height:6mm;vertical-align:bottom}
+.pay{display:flex;gap:6mm;align-items:center;padding:4.2mm 5.3mm;border-radius:2.6mm;background:#f4f7f5}
+.pay>div:first-child{flex:1;min-width:0}
+.pay h3{margin:0 0 1.2mm;font-family:var(--f-display);font-weight:600;font-size:12pt;color:var(--green)}
+.pay .line{font-size:10.5pt;line-height:1.6;display:flex;align-items:baseline;gap:2mm}
+.pay .amt{font-family:var(--f-display);font-weight:600;font-size:19.5pt;color:#1f2622;font-variant-numeric:tabular-nums}
+.pay .blank{display:inline-block;min-width:36mm;border-bottom:.4mm dotted #1f2622;height:6mm}
 .pay .pp{font-weight:700;font-variant-numeric:tabular-nums}
-.qr{width:31mm;text-align:center;font-size:8.5pt;color:var(--muted);font-weight:600}
-.qr svg{width:31mm;height:31mm;display:block}
-.qr .ppbadge{display:inline-block;background:#103e6b;color:#fff;border-radius:1mm;padding:.2mm 2mm;margin-bottom:1mm;font-size:9pt}
+.qr{width:27.5mm;text-align:center;font-size:8.2pt;color:#55625b}
+.qr svg{width:27.5mm;height:27.5mm;display:block;background:#fff;padding:1.2mm;border-radius:1.4mm;box-sizing:border-box}
+.qr .ppbadge{display:inline-block;color:#1f2622;font-weight:700;margin-bottom:.8mm;font-size:8.5pt;letter-spacing:.02em}
 
-.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:6mm;font-size:11pt;color:var(--muted)}
-.foot .thanks{font-family:var(--f-display);font-weight:500;font-size:13.5pt;color:var(--green)}
-.foot .remark{color:var(--red);font-weight:600}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:5mm;font-size:9.75pt}
+.foot .thanks{font-family:var(--f-display);font-weight:500;font-size:10.5pt;color:var(--green)}
+.foot .remark{color:#b0302a;font-weight:600}
+
 
 #printArea{display:none}
 .feesum{background:var(--green-soft);color:var(--green);border-radius:8px;padding:9px 11px;font-size:13.5px;line-height:1.55;font-variant-numeric:tabular-nums}
 .feesum:empty{display:none}
 .feesum b{font-size:15px}
 .tip{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:-4px}
-.pay .bill{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:6mm;row-gap:.3mm;font-size:12pt;line-height:1.45;font-variant-numeric:tabular-nums;margin-bottom:1.5mm}
+.pay .bill{display:grid;grid-template-columns:auto auto;justify-content:start;column-gap:6mm;row-gap:.3mm;font-size:10.5pt;line-height:1.45;font-variant-numeric:tabular-nums;margin-bottom:1.5mm}
 .pay .bill .n{text-align:right;font-weight:600}
-.pay .bill .disc{color:var(--red)}
-.pay .bill .tot{border-top:.35mm solid var(--line);padding-top:1mm;margin-top:.6mm;font-weight:700;color:var(--green)}
-.pay .bill .tot.n{font-family:var(--f-display);font-size:17pt;line-height:1.2;color:var(--ink)}
-.pay .meta{font-size:11.5pt;line-height:1.5}
+.pay .bill .disc{color:#a3281f}
+.pay .bill .tot{border-top:.3mm solid #cfd8d3;padding-top:1mm;margin-top:.6mm;font-weight:700;color:var(--green)}
+.pay .bill .tot.n{font-family:var(--f-display);font-size:16pt;line-height:1.2;color:var(--ink)}
+.pay .meta{font-size:10.5pt;line-height:1.6}
 #jpgStage{position:fixed;left:-10000px;top:0;pointer-events:none}
 #jpgStage .sheet{box-shadow:none}
 .primary.jpg{background:var(--gold);color:var(--green)}
 .primary.jpg:hover{background:#e3b420}
 .primary:disabled{opacity:.6;cursor:wait}
 .jpgstatus{font-size:13px;color:var(--muted);margin-top:8px;min-height:1em}
-.sheet.rows6{gap:3.5mm}
+
 .sheet>*{flex-shrink:0}
 
 @media (max-width:900px){
@@ -2659,60 +2660,67 @@ function sheetHTML(line){
   for(let i=0;i<lead;i++) cells.push('<td class="empty"></td>');
   let wdN=0,weN=0;
   const sameT=S.tStart===S.wStart&&S.tEnd===S.wEnd;
+  let weStudyAny=false;
+  for(let d=1;d<=days;d++) if(isWE(y,m,d)&&dayState(y,m,d)==="study") weStudyAny=true;
   for(let d=1;d<=days;d++){
     const st=dayState(y,m,d), we=isWE(y,m,d);
     if(st==="study"){ we?weN++:wdN++; }
-    const t=st==="study"?`<div class="t">${we?fmtT(S.wStart)+"–"+fmtT(S.wEnd):fmtT(S.tStart)+"–"+fmtT(S.tEnd)}</div>`:"";
-    cells.push(`<td class="${st}${we?" we-day":""}" data-d="${d}"><div class="in"><div class="d">${d}</div><div><div class="s">${LABEL[st]}</div>${t}</div></div></td>`);
+    const showT=st==="study"&&((we&&!sameT)||(!we&&!sameT&&weStudyAny));
+    const t=showT?` <span class="t">${we?fmtT(S.wStart)+"–"+fmtT(S.wEnd):fmtT(S.tStart)+"–"+fmtT(S.tEnd)}</span>`:"";
+    const lbl=st==="hol"?"✕ หยุดพิเศษ":LABEL[st];
+    cells.push(`<td class="${st}${we?" we-day":""}" data-d="${d}"><div class="in"><div class="d">${d}</div><div class="s">${lbl}${t}</div></div></td>`);
   }
   const study=wdN+weN;
   while(cells.length%7) cells.push('<td class="empty"></td>');
   let rows="";
   for(let i=0;i<cells.length;i+=7) rows+="<tr>"+cells.slice(i,i+7).join("")+"</tr>";
   const rowsN=cells.length/7;
-  const cellH=rowsN>=6?17:19.5;
+  const cellH=rowsN>=6?18.5:21;
 
   const hWD=hrsBetween(S.tStart,S.tEnd), hWE=hrsBetween(S.wStart,S.wEnd);
   const hrs=wdN*hWD+weN*hWE;
   let timeFact, hrsNote;
+  let timeLbl="เวลาเรียน";
   if(weN&&wdN&&!sameT){
     timeFact=`<div class="v two">จ.–ศ. ${fmtT(S.tStart)}–${fmtT(S.tEnd)} <small>น.</small><br>ส.–อา. ${fmtT(S.wStart)}–${fmtT(S.wEnd)} <small>น.</small></div>`;
     hrsNote=`${wdN}×${fmtH(hWD)} + ${weN}×${fmtH(hWE)} ชม.`;
   }else{
     const s=weN&&!wdN?S.wStart:S.tStart, e=weN&&!wdN?S.wEnd:S.tEnd, h=weN&&!wdN?hWE:hWD;
-    timeFact=`<div class="v">${fmtT(s)}–${fmtT(e)} <small>น.</small></div>`;
+    timeFact=`<div class="v">${fmtT(s)}–${fmtT(e)} น.</div>`;
+    timeLbl=weN&&!wdN?"เวลาเรียน (เสาร์–อาทิตย์)":weN?"เวลาเรียน (ทุกวันที่เรียน)":"เวลาเรียน (จันทร์–ศุกร์)";
     hrsNote=`วันละ ${fmtH(h)} ชม.`;
   }
   const subj=String(S.subjects||"").trim().split(/\s+/).filter(Boolean);
   const head=S.banner
     ? `<img class="banner-img" src="${S.banner}" alt="">`
-    : `<header class="head"><div class="head-main"><div class="head-kicker">สอนเสริม</div><div class="head-name">${esc(S.school)}</div><div class="head-tag">${esc(S.tagline)}</div></div>
-       <div class="head-side"><div class="lbl">สอบถาม / สมัครเรียน</div><div class="phone">${esc(S.phone)}</div><div class="teachers">${esc(S.teachers)}</div></div></header>`;
+    : `<header class="head"><div><div class="head-name">${esc(S.school)}</div><div class="head-tag">${esc(S.tagline)}</div></div>
+       <div class="head-side"><div class="phone">${esc(S.phone)}</div><div class="teachers">${esc(S.teachers)}</div></div></header>`;
 
   const bill=calcBill(hrs,entry.disc);
   const fee=bill.total;
   const payload=S.showQR?ppPayload(S.pp,fee):null;
-  const qr=payload?`<div class="qr"><span class="ppbadge">PromptPay</span>${qrSvg(payload)}<div>${fee?"สแกนจ่าย "+thNum(fee)+" บาท":"สแกนแล้วใส่ยอดเงิน"}</div></div>`:"";
+  const qr=payload?`<div class="qr"><span class="ppbadge">พร้อมเพย์</span>${qrSvg(payload)}<div>${fee?"สแกนจ่าย "+thNum(fee)+" บาท":"สแกนแล้วใส่ยอดเงิน"}</div></div>`:"";
 
   return `<section class="sheet${rowsN>=6?" rows6":""}">
     ${head}
     <div class="titlebar">
-      <div class="title"><small>ตารางเรียนประจำเดือน</small>${MONTHS[m]} ${S.year}</div>
+      <h1 class="title"><small>ตารางเรียนประจำเดือน</small>${MONTHS[m]} ${S.year}</h1>
       <div class="student">ชื่อ<span class="fill">${esc(name)}</span></div>
     </div>
     <table class="cal" style="--h:${cellH-(weN&&wdN&&!sameT?1.2:0)}mm"><thead><tr>${DOW.map((d,i)=>`<th class="${i>4?"we":""}">${d}</th>`).join("")}</tr></thead>
       <tbody>${rows}</tbody></table>
+    <div class="keys"><span><i class="k1"></i>เรียน</span><span><i class="k2"></i>หยุด</span><span><i class="k3"></i>หยุดพิเศษ</span></div>
     <div class="facts">
-      <div class="fact"><div class="k">วันเรียนเดือนนี้</div><div class="v">${study} <small>วัน${weN&&wdN?` (ส.–อา. ${weN} วัน)`:""}</small></div></div>
-      <div class="fact"><div class="k">เวลาเรียน</div>${timeFact}</div>
-      <div class="fact"><div class="k">รวมเวลาเรียน</div><div class="v">${fmtH(hrs)} <small>ชม. (${hrsNote})</small></div></div>
+      <div class="fact"><div class="k">${timeLbl}</div>${timeFact}</div>
+      <div class="fact"><div class="k">วันเรียนเดือนนี้</div><div class="v">${study} วัน${weN&&wdN?` <small>(ส.–อา. ${weN} วัน)</small>`:""}</div></div>
+      <div class="fact"><div class="k">รวมเวลาเรียน</div><div class="v">${fmtH(hrs)} ชั่วโมง ${weN&&wdN&&!sameT?`<small>(${hrsNote})</small>`:""}</div></div>
     </div>
-    <div class="subjects"><b>เรียน ${subj.length} วิชา</b> &nbsp;${subj.map(esc).join(" · ")}</div>
+    <div class="subjects"><b>เรียน ${subj.length} วิชา</b>&nbsp; ${subj.map(esc).join(" · ")}</div>
     <div class="pay">
       <div>
         <h3>ค่าเรียนเดือน${MONTHS[m]} ${S.year}</h3>
         ${billHTML(bill,hrs)}
-        <div class="meta">ชำระภายในวันที่ <b>${esc(S.payDays)} ${MON_ABBR[m]} ${S.year}</b>${S.pp?`<br>พร้อมเพย์ <span class="pp">${esc(fmtPP(S.pp))}</span> ${esc(S.ppName)}`:""}</div>
+        <div class="meta">ชำระภายใน <b>${esc(S.payDays)} ${MON_ABBR[m]} ${S.year}</b>${S.pp?`<br>พร้อมเพย์ <span class="pp">${esc(fmtPP(S.pp))}</span> ${esc(S.ppName)}`:""}</div>
       </div>
       ${qr}
     </div>
@@ -2751,7 +2759,7 @@ function calcBill(hrs,own){
 function billHTML(b,hrs){
   if(b.base==null){
     const dTxt=b.d?` <span style="color:var(--red);font-weight:600">(ส่วนลด ${b.d.type==="pct"?b.d.val+"%":baht(b.d.val)+" บาท"})</span>`:"";
-    return `<div class="line">จำนวน <span class="blank"></span> บาท${dTxt}</div>`;
+    return `<div class="line">ยอดชำระ <span class="blank"></span> บาท${dTxt}</div>`;
   }
   const baseLbl=b.how==="rate"?`ค่าเรียน ${fmtH(hrs)} ชม. × ${baht(b.rate)} บาท`:"ค่าเรียนเหมาจ่าย";
   let h=`<div class="bill"><div>${baseLbl}</div><div class="n">${baht(b.base)} บาท</div>`;
